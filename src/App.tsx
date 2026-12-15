@@ -565,12 +565,11 @@ function ContactSection() {
 
 function ServicesSection() {
   const revealRef = useReveal<HTMLElement>(true)
-  const [active, setActive] = useState(0)
+  const [active, setActive] = useState<number | null>(null)
   const headerRefs = useRef<Array<HTMLButtonElement | null>>([])
 
   const moveFocus = (index: number) => {
     const next = (index + services.length) % services.length
-    setActive(next)
     headerRefs.current[next]?.focus()
   }
 
@@ -606,7 +605,7 @@ function ServicesSection() {
                 className="service-row-header"
                 aria-expanded={open}
                 aria-controls={`service-panel-${s.id}`}
-                onClick={() => setActive(i)}
+                onClick={() => setActive((current) => (current === i ? null : i))}
                 onKeyDown={(event) => onHeaderKeyDown(event, i)}
               >
                 <span className="service-index" aria-hidden="true">
@@ -622,6 +621,7 @@ function ServicesSection() {
                 role="region"
                 aria-labelledby={`service-header-${s.id}`}
                 className="service-row-body"
+                aria-hidden={!open}
               >
                 <div className="service-row-inner">
                   <p className="service-tagline">{s.tagline}</p>
@@ -656,7 +656,6 @@ function App() {
       <main className="page">
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-copy">
-            <p className="eyebrow">Digital + Innovation Leader</p>
             <div className="hero-title-row">
               <h1 id="hero-title">Josh Maldonado</h1>
               <a

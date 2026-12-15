@@ -24,7 +24,6 @@
   animation: reveal 700ms ease-out forwards;
 }
 
-.eyebrow,
 .section-label {
   margin: 0 0 1rem;
   color: var(--muted);
@@ -60,6 +59,7 @@
 }
 
 .intro {
+  font-size: clamp(0.95rem, 1.5vw, 1.08rem);
   margin: 1.5rem 0 0;
 }
 
